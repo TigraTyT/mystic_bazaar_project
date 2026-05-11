@@ -1,0 +1,74 @@
+body {
+    background-color: #f8f5ff;
+    font-family: 'Segoe UI', sans-serif;
+    color: #3a2c4a;
+}
+
+.navbar {
+    background: linear-gradient(135deg, #2d1b3d, #4a2c6e);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #f0c040 !important;
+}
+
+.navbar .btn-outline-light {
+    border-color: #f0c040;
+    color: #f0c040;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    background: white;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(74, 44, 110, 0.2);
+}
+
+.card-img-top {
+    border-radius: 12px 12px 0 0;
+    height: 180px;
+    object-fit: cover;
+}
+
+.price {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #4a2c6e;
+}
+
+.filter-sidebar {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.pagination .page-link {
+    color: #4a2c6e;
+}
+
+.pagination .active .page-link {
+    background-color: #4a2c6e;
+    border-color: #4a2c6e;
+    color: white;
+}
+
+.star-rating {
+    color: #f0c040;
+}
+
+.item-detail-image {
+    max-height: 400px;
+    width: 100%;
+    object-fit: contain;
+    background: white;
+    border-radius: 12px;
+}

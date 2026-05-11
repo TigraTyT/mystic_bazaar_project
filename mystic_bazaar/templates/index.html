@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Главная — Мистический Базар{% endblock %}
+{% block content %}
+<div class="text-center mb-4">
+    <h1 class="display-5">Добро пожаловать в Мистический Базар</h1>
+    <p class="lead">Покупайте и продавайте зелья, свитки, артефакты и многое другое</p>
+    <a href="{{ url_for('main.catalog') }}" class="btn btn-lg" style="background: #4a2c6e; color: white;">Открыть каталог</a>
+</div>
+
+<div class="row mt-5">
+    <h3 class="mb-3">✨ Последние поступления</h3>
+    {% for item in items %}
+    <div class="col-md-3 col-sm-6 mb-4">
+        <div class="card h-100">
+            <a href="{{ url_for('main.item_detail', item_id=item.id) }}">
+                <img src="{{ item.image_url }}" class="card-img-top" alt="{{ item.title }}">
+            </a>
+            <div class="card-body d-flex flex-column">
+                <h6 class="card-title">{{ item.title }}</h6>
+                <span class="badge bg-secondary mb-2">{{ item.category.name }}</span>
+                <p class="price mt-auto">{{ "%.2f"|format(item.price) }} ⚜️</p>
+                <a href="{{ url_for('main.item_detail', item_id=item.id) }}" class="btn btn-outline-primary btn-sm mt-2">Подробнее</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

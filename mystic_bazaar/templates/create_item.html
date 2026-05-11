@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Новый товар — Мистический Базар{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card p-4 shadow">
+            <h3>🧪 Выставить новый товар</h3>
+            <form method="post" enctype="multipart/form-data">
+                {{ form.hidden_tag() }}
+                <div class="mb-3">
+                    {{ form.title.label }}
+                    {{ form.title(class="form-control") }}
+                </div>
+                <div class="mb-3">
+                    {{ form.description.label }}
+                    {{ form.description(class="form-control", rows="4") }}
+                </div>
+                <div class="mb-3">
+                    {{ form.price.label }}
+                    {{ form.price(class="form-control") }}
+                </div>
+                <div class="mb-3">
+                    {{ form.category_id.label }}
+                    {{ form.category_id(class="form-select") }}
+                </div>
+                <div class="mb-3">
+                    {{ form.image.label }}
+                    {{ form.image(class="form-control") }}
+                </div>
+                {{ form.submit(class="btn w-100", style="background: #4a2c6e; color: white;") }}
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

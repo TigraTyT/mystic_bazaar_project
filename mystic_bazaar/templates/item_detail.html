@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} — Мистический Базар{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <img src="{{ item.image_url }}" class="item-detail-image" alt="{{ item.title }}">
+    </div>
+    <div class="col-md-6">
+        <h2>{{ item.title }}</h2>
+        <p class="text-muted">Категория: {{ item.category.name }}</p>
+        <p class="price fs-3">{{ "%.2f"|format(item.price) }} ⚜️</p>
+        <p>{{ item.description }}</p>
+        <p><small>Продавец: {{ item.seller.username }}</small></p>
+
+        {% if current_user.is_authenticated and current_user.id == item.user_id %}
+        <div class="mb-3">
+            <a href="{{ url_for('main.edit_item', item_id=item.id) }}" class="btn btn-outline-primary">✏️ Редактировать</a>
+            <form action="{{ url_for('main.delete_item', item_id=item.id) }}" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Удалить товар?')">🗑️ Удалить</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Отзывы -->
+<div class="mt-5">
+    <h4>📝 Отзывы</h4>
+    {% if reviews %}
+    <div class="list-group mb-4">
+        {% for review in reviews %}
+        <div class="list-group-item">
+            <div class="d-flex justify-content-between">
+                <strong>{{ review.author.username }}</strong>
+                <span class="star-rating">
+                    {% for i in range(review.rating) %}⭐{% endfor %}
+                </span>
+            </div>
+            <p class="mb-0">{{ review.content }}</p>
+            <small class="text-muted">{{ review.created_at.strftime('%d.%m.%Y') }}</small>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>Пока нет отзывов. Будьте первым!</p>
+    {% endif %}
+
+    {% if current_user.is_authenticated and current_user.id != item.user_id %}
+    <h5>Оставить отзыв</h5>
+    <form method="post" action="{{ url_for('main.create_review') }}">
+        {{ form.hidden_tag() }}
+        <div class="mb-3">
+            {{ form.rating.label }}
+            {{ form.rating(class="form-select") }}
+        </div>
+        <div class="mb-3">
+            {{ form.content.label }}
+            {{ form.content(class="form-control", rows="3") }}
+        </div>
+        {{ form.item_id }}
+        <button type="submit" class="btn btn-warning">Отправить</button>
+    </form>
+    {% endif %}
+</div>
+{% endblock %}
