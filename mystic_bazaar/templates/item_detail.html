@@ -42,7 +42,7 @@
         {% endfor %}
     </div>
     {% else %}
-    <p>Пока нет отзывов. Будьте первым!</p>
+    <p>Пока нет отзывов. Оставьте первым!</p>
     {% endif %}
 
     {% if current_user.is_authenticated and current_user.id != item.user_id %}

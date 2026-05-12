@@ -1,5 +1,6 @@
 from flask import Blueprint, jsonify, request
-from mystic_bazaar.models import Item, Category
+
+from mystic_bazaar.models import Item
 
 api_bp = Blueprint('api', __name__)
 
