@@ -25,6 +25,8 @@ def create_app(config_class=Config):
     with app.app_context():
         from mystic_bazaar import models
         db.create_all()
+        from mystic_bazaar import models, seed
+        seed.seed()
 
         if not models.Category.query.first():
             default_categories = [

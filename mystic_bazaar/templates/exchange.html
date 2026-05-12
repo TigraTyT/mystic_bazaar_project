@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Калькулятор валют — Мистический Базар{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4 shadow">
+            <h3>💱 Калькулятор магических валют</h3>
+            <p class="text-muted">1 магический кристалл = 160 золотых</p>
+
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label">Сумма</label>
+                    <input type="number" step="any" name="amount" class="form-control" required placeholder="Введите количество">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Конвертировать</label>
+                    <select name="direction" class="form-select">
+                        <option value="to_crystals">Золотые → Кристаллы</option>
+                        <option value="to_gold">Кристаллы → Золотые</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn w-100" style="background: #4a2c6e; color: white;">Рассчитать</button>
+            </form>
+
+            {% if error %}
+                <div class="alert alert-danger mt-3">{{ error }}</div>
+            {% endif %}
+            {% if result is not none %}
+                <div class="alert alert-success mt-3">
+                    Результат: <strong>{{ result }}</strong>
+                    {% if request.form.get('direction') == 'to_crystals' %}
+                        кристаллов
+                    {% else %}
+                        золотых
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -4,6 +4,7 @@ from flask_login import login_user, logout_user, login_required, current_user
 from mystic_bazaar import db
 from mystic_bazaar.forms import LoginForm, RegisterForm, ItemForm, SearchForm, ReviewForm
 from mystic_bazaar.models import User, Item, Review
+from mystic_bazaar.services import convert_currency
 from mystic_bazaar.utils import save_image, delete_image
 
 bp = Blueprint('main', __name__)
@@ -196,3 +197,30 @@ def create_review():
         db.session.commit()
         flash('Отзыв добавлен!', 'success')
     return redirect(url_for('main.item_detail', item_id=form.item_id.data))
+
+
+@bp.route('/exchange', methods=['GET', 'POST'])
+def exchange():
+    result = None
+    error = None
+    if request.method == 'POST':
+        try:
+            amount = float(request.form.get('amount', 0))
+            direction = request.form.get('direction', 'to_crystals')
+            if amount < 0:
+                error = 'Мошенничество!'
+            else:
+                result = convert_currency(amount, direction)
+        except (ValueError, TypeError):
+            error = 'Это не число'
+    return render_template('exchange.html', result=result, error=error)
+
+
+@bp.app_errorhandler(404)
+def page_not_found(e):
+    return render_template('404.html'), 404
+
+
+@bp.app_errorhandler(500)
+def internal_server_error(e):
+    return render_template('500.html'), 500
