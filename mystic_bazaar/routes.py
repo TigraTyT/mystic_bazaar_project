@@ -1,21 +1,22 @@
 from flask import Blueprint, render_template, redirect, url_for, flash, request
 from flask_login import login_user, logout_user, login_required, current_user
+
 from mystic_bazaar import db
-from mystic_bazaar.models import User, Item, Category, Review
 from mystic_bazaar.forms import LoginForm, RegisterForm, ItemForm, SearchForm, ReviewForm
+from mystic_bazaar.models import User, Item, Review
 from mystic_bazaar.utils import save_image, delete_image
 
 bp = Blueprint('main', __name__)
 
 
-# ГЛАВНАЯ
+# ГЛАВНАЯ (страничка встречи)
 @bp.route('/')
 def index():
     items = Item.query.order_by(Item.created_at.desc()).limit(8).all()
     return render_template('index.html', items=items)
 
 
-# КАТАЛОГ С ПОИСКОМ И ФИЛЬТРАМИ
+# КАТАЛОГ
 @bp.route('/catalog')
 def catalog():
     page = request.args.get('page', 1, type=int)
@@ -106,7 +107,7 @@ def profile():
     return render_template('profile.html', user=current_user, items=items)
 
 
-# CRUD ТОВАРОВ
+# КАРТОЧКИ
 @bp.route('/item/create', methods=['GET', 'POST'])
 @login_required
 def create_item():

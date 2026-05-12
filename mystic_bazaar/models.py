@@ -1,6 +1,8 @@
 from datetime import datetime
+
 from flask_login import UserMixin
 from werkzeug.security import generate_password_hash, check_password_hash
+
 from mystic_bazaar import db
 
 
@@ -43,11 +45,9 @@ class Item(db.Model):
     image_filename = db.Column(db.String(255))
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
-    # Внешние ключи
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
     category_id = db.Column(db.Integer, db.ForeignKey('category.id'), nullable=False)
 
-    # Отношения
     reviews = db.relationship('Review', backref='item', lazy='dynamic', cascade='all, delete-orphan')
 
     def __repr__(self):

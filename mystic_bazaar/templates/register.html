@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block title %}Регистрация — Мистический Базар{% endblock %}
+{% block title %}Регистрация - Мистический Базар{% endblock %}
 {% block content %}
 <div class="row justify-content-center">
     <div class="col-md-5">
         <div class="card p-4 shadow">
-            <h3>✨ Регистрация нового мага</h3>
+            <h3>✨ Регистрация аккаунта нового мага...</h3>
             <form method="post">
                 {{ form.hidden_tag() }}
                 <div class="mb-3">
@@ -21,7 +21,7 @@
                 </div>
                 {{ form.submit(class="btn w-100", style="background: #4a2c6e; color: white;") }}
             </form>
-            <p class="mt-3 text-center">Уже есть аккаунт? <a href="{{ url_for('main.login') }}">Войти</a></p>
+            <p class="mt-3 text-center">У вас уже есть аккаунт? <a href="{{ url_for('main.login') }}">Войти</a></p>
         </div>
     </div>
 </div>

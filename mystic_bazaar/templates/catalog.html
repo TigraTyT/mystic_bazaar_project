@@ -2,7 +2,7 @@
 {% block title %}Каталог — Мистический Базар{% endblock %}
 {% block content %}
 <div class="row">
-    <!-- Фильтры -->
+    <!-- фильтры -->
     <div class="col-md-3">
         <div class="filter-sidebar">
             <h5>🔍 Фильтры</h5>
@@ -35,7 +35,7 @@
         </div>
     </div>
 
-    <!-- Товары -->
+    <!-- магТовары -->
     <div class="col-md-9">
         <h3>🧪 Товары</h3>
         {% if items.items %}
@@ -58,7 +58,7 @@
             {% endfor %}
         </div>
 
-        <!-- Пагинация -->
+        <!-- перелистывание страничек -->
         <nav>
             <ul class="pagination justify-content-center">
                 {% for page in items.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
